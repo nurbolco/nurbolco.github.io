@@ -499,7 +499,7 @@ a.tile:active{transform:scale(.99)}
   .head{min-height:0;padding:var(--pad-header-narrow) 0}
   .logo svg{width:72px;height:auto}
   .hero{min-height:0}
-  .dots{top:-40px;bottom:-24px}
+  .dots{top:-20px;bottom:-24px}
   .hero-btns{flex-wrap:wrap;justify-content:center}
   .section-head{flex-direction:column;align-items:flex-start;gap:var(--gap-lines-large);padding:var(--pad-heading-narrow) 0 var(--pad-heading-bottom)}
   .tile{padding:var(--pad-card)}
@@ -990,7 +990,7 @@ a.tile:active{transform:scale(.99)}
     document.querySelectorAll('.hero-title span span, .hero-title .l1, .hero-lead p').forEach(function (el) { addText(el, 0); });
     document.querySelectorAll('.nav a').forEach(function (el) { addText(el, drift); });
     document.querySelectorAll('.hero-btns .btn').forEach(function (el) { add(el.getBoundingClientRect(), 0); });
-    document.querySelectorAll('.logo, .burger').forEach(function (el) { add(el.getBoundingClientRect(), drift); });
+    document.querySelectorAll('.island').forEach(function (el) { add(el.getBoundingClientRect(), drift); });
     return rects;
   }
 
