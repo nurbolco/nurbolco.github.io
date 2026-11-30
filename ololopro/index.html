@@ -58,14 +58,12 @@
   --focus-ring-on-dark: color-mix(in srgb, var(--ink-on-dark) 89.804%, transparent); /* подсветка поля в фокусе */
   --focus-width: 2px; /* толщина кольца фокуса */
   --focus-offset: 2px; /* зазор кольца фокуса */
-  --glass-logo: color-mix(in srgb, var(--surface-page) 76.078%, transparent); /* стекло логотипа */
   --glass-nav: color-mix(in srgb, var(--surface-page) 67.843%, transparent); /* стекло меню и бургера */
   --glass-menu: color-mix(in srgb, var(--surface-page) 85.882%, transparent); /* открытое меню, бургер при наведении */
   --glass-edge-light: color-mix(in srgb, var(--surface-page) 94.902%, transparent); /* светлый блик стекла */
   --glass-edge-soft: color-mix(in srgb, var(--surface-page) 45.098%, transparent); /* слабый блик стекла */
   --glass-outline: color-mix(in srgb, var(--navy-900) 5.882%, transparent); /* контур стекла */
   --glass-drop: color-mix(in srgb, var(--navy-900) 12.157%, transparent); /* цвет тени стекла */
-  --glass-blur-logo: blur(4px) saturate(185%); /* размытие под логотипом */
   --glass-blur-nav: blur(13px) saturate(185%); /* размытие под меню */
 
   /* Шкала отступов: читают только роли */
@@ -126,7 +124,8 @@
   --pad-row-icon: var(--space-fit-9xl); /* ответ FAQ справа от стрелки */
   --pad-header: var(--space-m); /* поля шапки */
   --pad-header-narrow: var(--space-xs); /* поля шапки на телефоне */
-  --pad-logo: var(--space-m); /* поля плашки логотипа */
+  --pad-island: var(--pad-nav); /* поля острова шапки */
+  --pad-logo: var(--space-l); /* логотип в острове по бокам */
   --pad-nav: var(--space-2xs); /* поля панели меню */
   --pad-nav-panel: var(--space-xs); /* поля выпадающего меню */
   --pad-heading-top: var(--space-2xs); /* над заголовком секции */
@@ -184,9 +183,8 @@
   --radius-button: 12px; /* кнопки, поля, карточки */
   --radius-poster: 16px; /* афиши курсов */
   --radius-nav-link: 18px; /* пункт меню */
-  --radius-nav-bar: calc(var(--radius-nav-link) + var(--pad-nav)); /* панель меню вокруг пунктов */
+  --radius-nav-bar: calc(var(--radius-nav-link) + var(--pad-island)); /* остров шапки вокруг пунктов */
   --radius-nav-panel: calc(var(--radius-nav-link) + var(--pad-nav-panel)); /* выпадающее меню вокруг пунктов */
-  --radius-logo: 24px; /* плашка логотипа */
   --radius-panel: 32px; /* форма заявки */
   --radius-card: calc(var(--radius-inner) + var(--pad-card)); /* плитка вокруг содержимого */
 
@@ -290,16 +288,14 @@ p{text-wrap:pretty}
 
 .shell{padding-top:var(--gap-header-top)}
 .head{position:sticky;top:var(--gap-header-top);z-index:30;display:flex;align-items:center;justify-content:space-between;min-height:104px;padding:var(--pad-header);pointer-events:none}
-.logo,.nav,.burger{pointer-events:auto}
-.logo,.nav{box-shadow:var(--shadow-glass)}
-.logo{background-color:var(--glass-logo);-webkit-backdrop-filter:var(--glass-blur-logo);backdrop-filter:var(--glass-blur-logo)}
-.nav{background-color:var(--glass-nav);-webkit-backdrop-filter:var(--glass-blur-nav);backdrop-filter:var(--glass-blur-nav)}
-.logo{display:flex;flex-direction:column;padding:var(--pad-logo);border-radius:var(--radius-logo);transition:background-color var(--duration-hover) var(--ease-base)}
+.island{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:var(--gap-buttons);width:100%;padding:var(--pad-island);border-radius:var(--radius-nav-bar);pointer-events:auto}
+.island::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background-color:var(--glass-nav);-webkit-backdrop-filter:var(--glass-blur-nav);backdrop-filter:var(--glass-blur-nav);box-shadow:var(--shadow-glass)} /* стекло на подложке, чтобы выпадающее меню размывало страницу само */
+.logo{display:flex;flex-direction:column;padding:var(--pad-island) var(--pad-logo);border-radius:var(--radius-nav-link);transition:background-color var(--duration-hover) var(--ease-base)}
 .logo:has(.logo-home:hover){background:var(--surface-hover)}
 .logo svg{display:block;width:89.7px;height:auto}
 .logo-home{display:block;border-radius:var(--radius-inner)}
 .theme-switch{position:relative;display:block;padding:0;border:0;border-radius:var(--radius-button);background:none;cursor:pointer}
-.theme-switch::before{content:"";position:absolute;inset:calc(-1*var(--space-2xs)) calc(-1*var(--space-m)) calc(-1*var(--space-l))} /* зона нажатия не меньше 44 px */
+.theme-switch::before{content:"";position:absolute;inset:calc(-1*var(--space-2xs)) calc(-1*var(--pad-logo)) calc(-1*var(--pad-island) - var(--space-2xs))} /* зона нажатия до краёв острова */
 .pro-track{fill:var(--surface-page);transition:fill var(--duration-hover) var(--ease-base)}
 .pro-knob{transition:transform var(--duration-summary) var(--ease-base)}
 .pro-knob rect{transition:fill var(--duration-hover) var(--ease-base)}
@@ -307,15 +303,15 @@ p{text-wrap:pretty}
 .theme-switch:active .pro-knob{transform:scale(.97);transform-origin:26px 44px}
 html[data-theme=dark] .pro-knob{transform:translateX(var(--shift-pro))}
 html[data-theme=dark] .theme-switch:active .pro-knob{transform:translateX(var(--shift-pro)) scale(.97)}
-.nav{display:flex;align-items:center;gap:var(--gap-buttons);padding:var(--pad-nav);border-radius:var(--radius-nav-bar)}
+.nav{display:flex;align-items:center;gap:var(--gap-buttons)}
 .nav a{display:flex;align-items:center;height:var(--size-nav-link);padding:0 var(--pad-button);border-radius:var(--radius-nav-link);font-size:var(--text-secondary);font-weight:var(--weight-medium);white-space:nowrap;transition:background-color var(--duration-hover) var(--ease-base),transform var(--duration-press) var(--ease-base)}
-.nav a:first-child{background:var(--surface-page)}
+.nav a[aria-current=page]{background:var(--surface-hover)}
 .nav a:nth-child(2){padding:0 var(--pad-button-small)}
 .nav a:hover{background:var(--surface-hover)}
 .nav a:active{transform:scale(.98)}
 .burger{display:none;width:var(--size-touch);height:var(--size-touch);padding:0;border:0;border-radius:var(--radius-button);cursor:pointer;transition:background-color var(--duration-hover) var(--ease-base)}
-.burger{background:var(--glass-nav);-webkit-backdrop-filter:var(--glass-blur-nav);backdrop-filter:var(--glass-blur-nav);box-shadow:var(--shadow-glass)}
-.burger:hover{background:var(--glass-menu)}
+.burger{background:transparent}
+.burger:hover{background:var(--surface-hover)}
 .burger span{display:block;width:18px;height:2px;margin:var(--gap-nudge-s) auto;background:var(--ink-main);transition:transform var(--duration-icon) var(--ease-base),opacity var(--duration-icon) var(--ease-base)}
 .burger[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .burger[aria-expanded=true] span:nth-child(2){opacity:0}
@@ -478,7 +474,7 @@ a.tile:active{transform:scale(.99)}
 @media (max-width:1100px){
   :root{--pad-page:var(--space-3xl);--gap-footer:var(--space-3xl);--gap-catalog-rows:var(--space-3xl);--gap-catalog-columns:var(--space-xl)}
   .burger{display:block}
-  .nav{position:absolute;top:calc(100% + var(--gap-nudge-s));left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:var(--gap-buttons-small);padding:var(--pad-nav-panel);border:1px solid var(--border-control);border-radius:var(--radius-nav-panel);background-color:var(--glass-menu)}
+  .nav{position:absolute;top:calc(100% + var(--gap-nudge-s));left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:var(--gap-buttons-small);padding:var(--pad-nav-panel);border:1px solid var(--border-control);border-radius:var(--radius-nav-panel);background-color:var(--glass-menu);-webkit-backdrop-filter:var(--glass-blur-nav);backdrop-filter:var(--glass-blur-nav);box-shadow:var(--shadow-glass)}
   .nav.open{display:flex}
   .nav a,.nav a:nth-child(2){height:48px;padding:0 var(--pad-button-small)}
   .duo{grid-template-columns:minmax(0,1fr)}
@@ -494,8 +490,8 @@ a.tile:active{transform:scale(.99)}
   :root{
     --pad-page:var(--space-l);--gap-sections:var(--space-5xl);--pad-anchor:var(--space-8xl);--pad-home-top:var(--space-l);
     --pad-hero-top:var(--space-12xl);--pad-hero-bottom:var(--space-14xl);--gap-hero:var(--space-3xl);
-    --pad-card:var(--space-2xl);--pad-logo:var(--space-3xs);--pad-footer:var(--space-3xl);
-    --radius-logo:12px;--radius-nav-link:8px;
+    --pad-card:var(--space-2xl);--pad-island:var(--space-3xs);--pad-logo:var(--space-xs);--pad-footer:var(--space-3xl);
+    --radius-nav-link:8px;
     --text-body:16px;--text-note:16px;--text-heading:32px;--text-heading-large:40px;--text-card-title:22px;--text-catalog-lead:20px;
   }
   .btn{min-height:var(--size-touch)}
@@ -586,6 +582,7 @@ a.tile:active{transform:scale(.99)}
 
 <div class="shell">
 <header class="head wrap">
+  <div class="island">
   <div class="logo">
   <a class="logo-home" href="#top" aria-label="ololoPro, на главную"><svg aria-hidden="true" focusable="false" viewBox="0 0 90 31" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M19.3568 12.3167C18.0117 9.201 14.7724 7.10098 11.5195 7.15588C11.2175 7.10784 10.9018 7.08725 10.5861 7.08725C8.70572 7.10784 6.96943 8.1304 5.64491 9.46865C4.17627 10.951 3.01646 12.8863 2.42626 14.9314C1.77429 17.1962 1.72625 19.7285 2.59783 21.9384C3.23607 23.5374 4.35471 24.7178 5.76845 25.4796C5.71355 25.4659 5.65864 25.459 5.6106 25.4453C5.43217 25.4041 5.25373 25.3766 5.0753 25.3423C4.88314 25.308 4.61549 25.2943 4.43706 25.2119C4.10764 25.0609 3.97039 26.4747 4.28608 26.6188C4.71157 26.8178 5.08217 27.1472 5.52825 27.3188C5.96061 27.4904 6.39296 27.6139 6.85277 27.6757C7.75179 27.7923 8.66455 27.7786 9.56358 27.6414C11.0459 27.408 12.4528 26.8521 13.6813 25.96C15.2528 25.4521 16.7078 24.5737 17.7921 23.2629C20.2078 20.3668 20.8803 15.8511 19.3568 12.3167ZM13.3107 9.31081C14.8205 10.0726 16.0627 11.4177 16.797 12.9893C18.2107 16.0158 17.7646 19.8109 15.6921 22.3913C15.2323 22.9609 14.7038 23.4688 14.1205 23.9011C12.8303 24.3404 11.4371 24.5188 10.0714 24.457C10.0577 24.3747 10.0234 24.306 9.97534 24.2923C9.15867 24.0109 8.43808 23.5786 7.71748 23.0982C7.0312 22.6452 6.40669 22.0825 5.87139 21.4374C4.84197 20.2089 4.07333 18.6099 3.92921 16.9697C3.64098 13.7167 6.02237 10.6353 8.78122 9.40002C9.74201 8.96767 10.7646 8.78236 11.7803 8.80296C12.3018 8.89217 12.8165 9.06375 13.3107 9.31081ZM3.0645 20.4972C2.89979 20.1266 2.77627 19.7285 2.6939 19.3305C2.60469 18.905 2.56352 18.4864 2.57038 18.1638C2.57038 17.7521 2.59783 17.4226 2.68704 16.9628C2.78312 16.4756 2.92038 15.9952 3.08508 15.5285C3.25666 15.055 3.46255 14.5883 3.68901 14.1422C3.66842 14.2452 3.64097 14.3412 3.62038 14.4442C2.90666 18.0746 4.2998 21.9658 7.2714 24.0041C6.33806 23.7227 5.44589 23.2972 4.68412 22.6658C3.98411 22.0825 3.44195 21.3482 3.0645 20.4972ZM18.7186 20.0923C18.1627 21.1286 17.4215 21.9658 16.5636 22.6178C17.8676 20.2089 18.3274 17.2785 17.8676 14.5746C17.6068 13.0167 16.948 11.4246 15.9872 10.1138C16.5842 10.4981 17.1401 10.9647 17.6274 11.4932C18.6774 12.6324 19.4186 14.1148 19.5901 15.6795C19.6725 16.4344 19.645 17.0864 19.5009 17.8481C19.3499 18.6305 19.096 19.3991 18.7186 20.0923Z" fill="#1B75BB"/>
@@ -605,8 +602,9 @@ a.tile:active{transform:scale(.99)}
 <path d="M14.1822 38.5149H18.5427C19.6582 38.5149 20.5877 38.8867 21.3314 39.6303C22.0863 40.374 22.4637 41.2979 22.4637 42.4021C22.4637 43.495 22.0863 44.419 21.3314 45.1739C20.5877 45.9175 19.6582 46.2893 18.5427 46.2893H16.1258V50.3456H14.1822V38.5149ZM16.1258 44.464H18.5427C19.1173 44.464 19.5906 44.2725 19.9624 43.8894C20.3342 43.495 20.5201 42.9993 20.5201 42.4021C20.5201 41.8049 20.3342 41.3148 19.9624 40.9317C19.5906 40.5374 19.1173 40.3402 18.5427 40.3402H16.1258V44.464ZM25.8622 41.8951V43.3148C26.3241 42.2669 27.1917 41.743 28.4649 41.743V43.7204C27.7776 43.6753 27.1692 43.8443 26.6396 44.2274C26.1213 44.5992 25.8622 45.2189 25.8622 46.0865V50.3456H24.0368V41.8951H25.8622ZM36.7356 49.2808C35.8793 50.1371 34.8258 50.5653 33.5751 50.5653C32.3244 50.5653 31.2709 50.1371 30.4146 49.2808C29.547 48.4132 29.1132 47.3597 29.1132 46.1203C29.1132 44.8809 29.547 43.8274 30.4146 42.9598C31.2709 42.1035 32.3244 41.6754 33.5751 41.6754C34.8258 41.6754 35.8793 42.1035 36.7356 42.9598C37.6032 43.8274 38.037 44.8809 38.037 46.1203C38.037 47.3597 37.6032 48.4132 36.7356 49.2808ZM30.9386 46.1203C30.9386 46.8865 31.1921 47.5231 31.6991 48.0302C32.2061 48.5372 32.8315 48.7907 33.5751 48.7907C34.3188 48.7907 34.9441 48.5372 35.4511 48.0302C35.9582 47.5231 36.2117 46.8865 36.2117 46.1203C36.2117 45.3542 35.9582 44.7175 35.4511 44.2105C34.9441 43.7035 34.3188 43.45 33.5751 43.45C32.8315 43.45 32.2061 43.7035 31.6991 44.2105C31.1921 44.7175 30.9386 45.3542 30.9386 46.1203Z" fill="white"/></g>
 </svg></button>
   </div>
-  <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="Основное меню"><a href="#top" aria-current="page">Главная</a><a href="#team">Корпоративное обучение</a><a href="#subscription">Подписка</a><a href="#gift">Подарочные сертификаты</a></nav>
+  <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
 </header>
 
 <section class="all wrap" id="all" aria-labelledby="all-title">
