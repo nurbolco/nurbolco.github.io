@@ -327,6 +327,7 @@ html[data-theme=dark] .theme-switch:active .pro-knob{transform:translateX(var(--
 .hero-title,.hero-lead{position:relative;z-index:1}
 .hero-title{font-family:var(--font-display);font-size:var(--text-hero);font-weight:var(--weight-medium);letter-spacing:var(--tracking-hero);text-wrap:initial;width:max-content}
 .hero-title span{display:block;line-height:var(--line-hero);white-space:nowrap}
+.hero-title .yeru{display:inline;line-height:inherit}
 .hero-title .l2{margin:.09em 0 0 .849em}
 .hero-title .accent{margin-top:.09em;color:var(--accent-main)}
 .hero-lead{display:flex;flex-direction:column;align-items:center;gap:var(--gap-lines-large);width:min(368px,100%)}
@@ -712,7 +713,7 @@ a.tile:active{transform:scale(.99)}
 <main class="home">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="dots" id="dots" aria-hidden="true"></div>
-    <h1 class="hero-title" id="hero-title"><span class="l1">Новые знания.</span><span class="l2"><span>Новые точки</span><span class="accent">зрения.</span></span></h1>
+    <h1 class="hero-title" id="hero-title" aria-label="Новые знания. Новые точки зрения."><span class="l1">Нов<span class="yeru">ьı</span>е знания.</span><span class="l2"><span>Нов<span class="yeru">ьı</span>е точки</span><span class="accent">зрения.</span></span></h1>
     <div class="hero-lead">
       <p>Платформа, которая объединяет практиков и тех, кто хочет учиться на их опыте</p>
       <div class="hero-btns"><a class="btn btn-blue" href="#all">Смотреть программы</a><a class="btn btn-line" href="#ways">Форматы обучения</a></div>
