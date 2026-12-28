@@ -1,0 +1,1 @@
+import{u as t,w as i,j as e,c as r}from"./index-DHkTPx6k.js";import{S as l,C as c}from"./Section-DCKI8ML3.js";function g(){const{language:o}=t(),a=i[o].logos;return e.jsx(l,{id:"logos",language:o,t:a,children:e.jsx("ul",{className:"lines",children:r.filter(s=>s.kind==="logos").map((s,n)=>e.jsx(c,{item:s,index:n,language:o,open:a.open},s.page))})})}export{g as default};
