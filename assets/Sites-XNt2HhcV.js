@@ -1,0 +1,1 @@
+import{u as n,w as o,j as t,c as r}from"./index-BHus_-U6.js";import{S as c,C as u}from"./Section-CcxxARbT.js";function d(){const{language:e}=n(),i=o[e].sites;return t.jsx(c,{id:"sites",language:e,t:i,children:t.jsx("ul",{className:"lines",children:r.filter(s=>s.kind==="sites").map((s,a)=>t.jsx(u,{item:s,index:a,language:e,open:i.open,site:!0},s.page))})})}export{d as default};
